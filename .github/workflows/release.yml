@@ -1,21 +1,20 @@
-name: Auto Release Notes
+# .github/release.yml
 
-on:
-  push:
-    tags:
-      - "v*"
-
-permissions:
-  contents: write
-
-jobs:
-  release:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout do repositório
-        uses: actions/checkout@v4
-
-      - name: Criar GitHub Release com Release Notes automáticas
-        uses: softprops/action-gh-release@v2
-        with:
-          generate_release_notes: true
+changelog:
+  exclude:
+    labels:
+    - ignore-for-release
+    authors:
+    - octocat
+  categories:
+    - title: Breaking Changes 🛠
+      labels:
+        - Semver-Major
+        - breaking-change
+    - title: Exciting New Features 🎉
+      labels:
+        - Semver-Minor
+        - enhancement
+    - title: Other Changes
+      labels:
+        - *
