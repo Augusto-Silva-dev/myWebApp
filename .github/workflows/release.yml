@@ -1,0 +1,21 @@
+name: Auto Release Notes
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Criar GitHub Release com Release Notes automáticas
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
