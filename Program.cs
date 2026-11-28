@@ -10,3 +10,4 @@ public class Program
         WebHost.CreateDefaultBuilder(args)
             .UseStartup<Startup>()
             .Build();
+// Teste de politica de branch
